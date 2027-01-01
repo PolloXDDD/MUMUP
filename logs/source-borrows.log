@@ -1,0 +1,4 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+ℹ [122/132] Replayed Certificate.Cpp.Borrow
+info: Certificate/Cpp/Borrow.lean:100:0: 'MUMUP.Native.Cpp.Borrow.source_borrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (132 jobs).

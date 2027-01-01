@@ -10,7 +10,7 @@ variable {m : Config} {s : Arena} {fuel i : Nat}
 theorem Config.Valid.vars_lt (hm : m.Valid) : m.vars < wordMax :=
   Nat.lt_of_le_of_lt hm.signed (by decide)
 
-private theorem audit_step (hs : s.Inv m.vars) (hi : i < s.len) :
+theorem audit_step (hs : s.Inv m.vars) (hi : i < s.len) :
     perItem m (fuel+1) Source.body_137_39 i ((),s) = some (.normal,(),s) := by
   have hk := node_read hi
   have hv := hs.valid hk
