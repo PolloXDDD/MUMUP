@@ -1,20 +1,42 @@
 # MUMUP ALPHA O
 
-Certificación de equivalencia en curso. El solver de entrada se conserva en
-`MUMUP_solver.cpp` y las fuentes Lean y artefactos de partida en `original/`.
+This repository tracks the formal verification of the C++17 port of
+`MUMUP.unifiedDecision` from Lean 4. The supplied solver is unchanged.
+The verification is in progress.
 
-## Estado de este primer guardado
+## What has been checked
 
-* El modelo de arena, sus transformaciones y el procedimiento de decisión se
-  han relacionado en Lean con las definiciones de referencia. La entrada para
-  ese desarrollo es `Certificate.lean`. Se compila con Lean 4.37.0 y `lake build`.
-* `Certificate/Cpp/` contiene la semántica del fragmento usado por el núcleo,
-  las funciones extraídas y su cotejo con los tokens de Clang. Las pruebas de
-  ejecución de los cuerpos C++ están en desarrollo.
-* `logs/` contiene comprobaciones parciales, incluida la ejecución de la fuente
-  Lean completa con Mathlib. Las comprobaciones SMT y LLVM tienen alcance local.
-* `Certificate/Witnesses.lean` recoge contraejemplos importantes. En particular,
-  una reducción por sí sola puede perder satisfacibilidad. La decisión original
-  termina comprobando la entrada original en ambas ramas.
+* [The Lean model](Certificate/Model.lean) proves total correctness of the
+  arena-based decision procedure on valid CNFs. Its dependencies cover node
+  uniqueness, topological order, the explicit traversal stack, compression,
+  projection, and the ordered reduction pipeline.
+* [The C++ development](Certificate/Cpp) defines an operational semantics
+  for the fragment used in the solver. The bodies of 24 functions have been
+  extracted and checked against Clang's tokens. Proofs that these bodies
+  execute according to the Lean model are in progress.
+* [The logs](logs) record the original Lean file running with Mathlib,
+  the model build, and local SMT and LLVM checks. Those local checks do not
+  establish whole-program equivalence.
+* [Counterexamples](Certificate/Witnesses.lean) show why decision correctness
+  cannot rely on the reduction alone preserving satisfiability. Both branches
+  of the original decision procedure check the original input.
 
-Este guardado aún no certifica la ejecución del programa completo.
+## Quick start
+
+Build and run the supplied native solver on a DIMACS file.
+
+```sh
+g++ -std=c++17 -O2 MUMUP_solver.cpp -o mumup
+./mumup example.cnf
+```
+
+With Lean 4.37.0 installed, check the Lean model and the source token proof.
+
+```sh
+lake build
+lake build Certificate.Cpp.Tokens
+```
+
+The submitted Lean sources and verification artifacts are preserved in
+[original](original). See [Certificate.lean](Certificate.lean) for the
+current default proof target.
