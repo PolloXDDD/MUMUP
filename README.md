@@ -12,8 +12,11 @@ The verification is in progress.
   projection, and the ordered reduction pipeline.
 * [The C++ development](Certificate/Cpp) defines an operational semantics
   for the fragment used in the solver. The bodies of 24 functions have been
-  extracted and checked against Clang's tokens. Proofs that these bodies
-  execute according to the Lean model are in progress.
+  extracted and checked against Clang's tokens. Lean now checks the execution
+  of [interning](Certificate/Cpp/Intern.lean),
+  [constant folding](Certificate/Cpp/Combine.lean), and the
+  [unbounded traversal loop](Certificate/Cpp/Rewrite.lean) under explicit
+  arena and capacity preconditions. The remaining functions are in progress.
 * [The logs](logs) record the original Lean file running with Mathlib,
   the model build, and local SMT and LLVM checks. Those local checks do not
   establish whole-program equivalence.
@@ -27,8 +30,10 @@ Build and run the supplied native solver on a DIMACS file.
 
 ```sh
 g++ -std=c++17 -O2 MUMUP_solver.cpp -o mumup
-./mumup example.cnf
+printf 'p cnf 1 1\n1 0\n' | ./mumup --audit
 ```
+
+SAT exits with code 10 and UNSAT with code 20.
 
 With Lean 4.37.0 installed, check the Lean model and the source token proof.
 

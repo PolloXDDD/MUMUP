@@ -238,6 +238,16 @@ def mutate(n,g):
     if u in ('++o.p','++o.q'):return term('.inc',L('o'),'true' if u=='++o.p' else 'false')
     raise ValueError((u,g))
 
+# Name subtrees at loop boundaries without changing the surface syntax.
+# This permits a modular proof of one iteration for arbitrary local states.
+fragments=[]
+def loopbody(n,g,r):
+    body=stmt(n,g,r)
+    name='body_'+str(n.start_point.row+1)+'_'+str(n.start_point.column+1)
+    ctx='['+','.join(f'({quote(v)},.{t})' for v,t in g)+']'
+    fragments.append(f'def {name} : Stmt {ctx} .{r} :=\n  '+body.replace('\n','\n  ')+'\n')
+    return name
+
 def stmt(n,g,r):
     typ=n.type;u=compact(n)
     def E(x,t):return ex(x,g,t)[1]
@@ -257,7 +267,7 @@ def stmt(n,g,r):
     if typ=='if_statement':
         a=field(n,'alternative')
         return term('.branch',cond('bool'),go(field(n,'consequence')),go(ch(a)[0]) if a else '.skip')
-    if typ=='while_statement':return term('.whileDo',cond('bool'),go(field(n,'body')))
+    if typ=='while_statement':return term('.whileDo',cond('bool'),loopbody(field(n,'body'),g,r))
     if typ=='try_statement':
         body,handle=ch(n)
         check(compact(handle)=='catch(...){nodes.pop_back();throw;}',u)
@@ -273,14 +283,14 @@ def stmt(n,g,r):
         var=field(n,'declarator');x=name(var);src=field(n,'right');body=field(n,'body')
         if var.type=='structured_binding_declarator':
             i,o=map(text,ch(var))
-            return term('.entries',quote(i),quote(o),loc(g,compact(src))[1],stmt(body,[(o,'occ'),(i,'num')]+g,r))
+            return term('.entries',quote(i),quote(o),loc(g,compact(src))[1],loopbody(body,[(o,'occ'),(i,'num')]+g,r))
         if u.startswith('for(auto&'):
             y=name(field(body,'declarator'))
             check(compact(field(body,'right'))==x and compact(field(body,'declarator'))=='&'+y,u)
-            return term('.mutLits',quote(x),quote(y),loc(g,compact(src))[1],stmt(field(body,'body'),[(y,'lit')]+g,r))
+            return term('.mutLits',quote(x),quote(y),loc(g,compact(src))[1],loopbody(field(body,'body'),[(y,'lit')]+g,r))
         ts,z=ex(src,g)
         tyout,op={'clause':('lit','.literals'),'cnf':('clause','.clauses')}[ts]
-        return term('.iter',quote(x),term(op,z),stmt(body,[(x,tyout)]+g,r))
+        return term('.iter',quote(x),term(op,z),loopbody(body,[(x,tyout)]+g,r))
     if typ=='for_statement':
         init=field(field(n,'initializer'),'declarator');x=name(field(init,'declarator'))
         test=field(n,'condition');v=compact(field(init,'value'))
@@ -294,14 +304,16 @@ def stmt(n,g,r):
             op,a,tyout={'f.rbegin()':('.revClauses','f','clause'),'c->rbegin()':('.revLits','c','lit')}[v]
             check(compact(field(test,'operator'))=='!=' and compact(field(test,'right'))==v.replace('rbegin','rend'),u)
             dom=term(op,local(g,a)[1])
-        return term('.iter',quote(x),dom,stmt(field(n,'body'),[(x,tyout)]+g,r))
+        return term('.iter',quote(x),dom,loopbody(field(n,'body'),[(x,tyout)]+g,r))
     raise ValueError((typ,n.start_point,u[:60]))
 
 def generate():
     out=['-- Generated from MUMUP_solver.cpp by scripts/frontend.py.','import Certificate.Cpp.Statement',
          'namespace MUMUP.Native.Cpp.Source','set_option maxRecDepth 8192','set_option maxHeartbeats 4000000','']
     for f,n in functions.items():
+        fragments.clear()
         g,r=sigs[f]; body=stmt(field(n,'body'),g,r)
+        out.extend(fragments)
         out.append(f'-- MUMUP_solver.cpp L{n.start_point.row+1}–{n.end_point.row+1}')
         out.append(f'def f_{f} : Stmt (Fn.args .{f}) .{r} :=\n  '+body.replace('\n','\n  ')+'\n')
     out.append('def program : Program')

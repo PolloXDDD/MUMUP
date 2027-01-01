@@ -177,7 +177,7 @@ inductive Fn where
 
 namespace Fn
 
-def args : Fn → Ctx
+abbrev args : Fn → Ctx
   | .check | .invariant => []
   | .var => [("x",.lit)]
   | .has => [("c",.clause),("x",.lit)]
@@ -197,7 +197,7 @@ def args : Fn → Ctx
   | .project => [("e",.num),("i",.num)]
   | .solve => [("in",.input),("b",.budget)]
 
-def result : Fn → Ty
+abbrev result : Fn → Ty
   | .check | .invariant | .require => .unit
   | .has | .less | .eq | .valid | .evaluate | .decide | .solve => .bool
   | .clean | .pair | .triangle | .reduce => .cnf
