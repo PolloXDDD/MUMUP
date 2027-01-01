@@ -1,0 +1,15 @@
+; signed literal negation and variable conversion are representable
+(set-option :timeout 5000)
+(declare-const x Int)(declare-const n Int)(declare-const i Int)
+(define-fun min64 () Int (- 9223372036854775808))
+(define-fun max64 () Int 9223372036854775807)
+(define-fun maxId () Int 18446744073709551615)
+(define-fun absX () Int (ite (< x 0) (- x) x))
+
+(assert (< min64 x))
+(assert (<= x max64))
+(assert (distinct x 0))
+(assert (<= absX n))
+(assert (<= n max64))
+(assert (not (and (<= min64 (- x)) (<= (- x) max64) (<= 1 absX) (<= absX max64))))
+(check-sat)

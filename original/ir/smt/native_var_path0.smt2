@@ -1,0 +1,5 @@
+(set-logic QF_BV)
+(declare-const x (_ BitVec 64))
+(assert (not (= x (_ bv9223372036854775808 64))))
+(assert (and (and (not (= x (_ bv9223372036854775808 64)))) (not (= (ite (bvslt x (_ bv0 64)) (bvneg x) x) (ite (bvslt x (_ bv0 64)) (bvneg x) x)))))
+(check-sat)
