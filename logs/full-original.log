@@ -1,0 +1,685 @@
+[[{ var := 0, positive := true }, { var := 0, positive := false }],
+ [{ var := 1, positive := true }, { var := 1, positive := false }],
+ [{ var := 2, positive := true }, { var := 2, positive := false }]]
+[false, false, false]
+[false, false, false, false, false, false, false, false, false, false]
+[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false,
+  false, false, false]
+true
+true
+200
+2000
+100
+1000
+100000
+def MUMUP.constructiveWitness : (n : ℕ) → SATWitness (formula n) :=
+fun n => ⟨witness n, ⋯⟩
+def MUMUP.extractAssignment : {n : ℕ} → {φ : CNF n} → SATWitness φ → Assignment n :=
+fun {n} {φ} proof => ↑proof
+def MUMUP.MUMUP_extracted : (n : ℕ) → Assignment n :=
+fun n => extractAssignment (constructiveWitness n)
+def MUMUP.MUMUP_algorithm : ℕ → List Bool :=
+fun n => List.map (MUMUP_extracted n) (List.finRange n)
+fun x => false
+'MUMUP.tautologyTrue' depends on axioms: [propext]
+'MUMUP.countLiterals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.exactSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.universalFormula' depends on axioms: [propext, Quot.sound]
+'MUMUP.modelCardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.succinctRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.succinctRepresentationExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.OracleIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.nonemptyWithoutEnumeration' depends on axioms: [propext, Quot.sound]
+'MUMUP.constructiveWitness' depends on axioms: [propext, Quot.sound]
+'MUMUP.extractAssignment' does not depend on any axioms
+'MUMUP.MUMUP_extracted' depends on axioms: [propext, Quot.sound]
+'MUMUP.extractedCorrect' depends on axioms: [propext, Quot.sound]
+'MUMUP.MUMUP_algorithm' depends on axioms: [propext, Quot.sound]
+'MUMUP.extractionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.extractionLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.MUMUP_constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+false
+[true, true, false]
+'MUMUP.universalSpace' does not depend on any axioms
+'MUMUP.restrictSpace' does not depend on any axioms
+'MUMUP.restrictedSpace' does not depend on any axioms
+'MUMUP.spaceCorrect' does not depend on any axioms
+'MUMUP.certify' does not depend on any axioms
+'MUMUP.spaceSATIdentity' does not depend on any axioms
+'MUMUP.extractGeneral' does not depend on any axioms
+'MUMUP.exampleCertificate' depends on axioms: [propext]
+true
+false
+true
+true
+'MUMUP.setVariable' does not depend on any axioms
+'MUMUP.projectVariable' does not depend on any axioms
+'MUMUP.projectCorrect' depends on axioms: [propext]
+'MUMUP.projectAll' does not depend on any axioms
+'MUMUP.projectedDecision' does not depend on any axioms
+[[{ var := 0, positive := true }, { var := 1, positive := false }],
+ [{ var := 0, positive := false }, { var := 2, positive := false }]]
+[[{ var := 1, positive := true }, { var := 2, positive := true }]]
+true
+false
+'MUMUP.containsVariable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.affectedClauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.unaffectedClauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.localProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.factorProjection' does not depend on any axioms
+'MUMUP.factorProjectionFixed' does not depend on any axioms
+'MUMUP.evalCNFCons' does not depend on any axioms
+'MUMUP.literalInvariant' depends on axioms: [propext]
+'MUMUP.clauseInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.unaffectedConsFalse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.unaffectedConsTrue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.affectedConsFalse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.affectedConsTrue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.unaffectedInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.rearrangeAnd' does not depend on any axioms
+'MUMUP.partitionCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.localProjectionCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.setVariableOverwrite' depends on axioms: [propext, Quot.sound]
+'MUMUP.projectionIdempotent' depends on axioms: [propext, Quot.sound]
+true
+false
+true
+true
+[]
+[[]]
+[6, 4, 0, 0]
+[2, 0]
+[20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+'MUMUP.eliminateVariable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.eliminateAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.symbolicDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+true
+1000000
+2000
+'MUMUP.allOrConstant' does not depend on any axioms
+'MUMUP.cartesianCompression' does not depend on any axioms
+true
+false
+true
+true
+MUMUP.Expr.constant true
+MUMUP.Expr.constant false
+[11, 11, 7, 1]
+[3, 1]
+[19, 31, 47, 63, 63, 1]
+'MUMUP.smartAndCorrect' depends on axioms: [propext, Classical.choice]
+'MUMUP.smartOrCorrect' depends on axioms: [propext, Classical.choice]
+'MUMUP.algebraicDecision' depends on axioms: [propext, Classical.choice]
+true
+false
+true
+true
+true
+[19, 31, 47, 63, 63, 1]
+[1, 1, 1, 1, 1, 1]
+[11, 11, 7, 1]
+[11, 11, 1, 1]
+MUMUP.Expr.constant true
+'MUMUP.exprEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.compressExpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.compressedDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+some [true, true, false]
+none
+some [false, false, false, false, false, false, false, false, false, false]
+true
+true
+'MUMUP.eliminateEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.eliminationHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.recoverAssignment' does not depend on any axioms
+'MUMUP.compressedSolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.exprEqualSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.exprEqualSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.complementarySound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.compressedAndCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.compressedOrCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.compressExprCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.compressedSubstituteCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.compressedProjectionCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.compressedExistential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.setVariableIdentity' depends on axioms: [propext, Quot.sound]
+'MUMUP.compressionPreservesSAT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.projectionPreservesSAT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.allProjectionsPreserveSAT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.clauseExprCorrect' depends on axioms: [propext, Classical.choice]
+'MUMUP.cnfExprCorrect' depends on axioms: [propext, Classical.choice]
+'MUMUP.MUMUP_globalPreservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.setVariableCommute' depends on axioms: [propext, Quot.sound]
+'MUMUP.projectionIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.projectionPreservesIndependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.foldPreservesIndependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.foldRemovesDependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.eliminationIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.updateManyValue' depends on axioms: [propext]
+'MUMUP.updateAllIdentity' depends on axioms: [propext, Quot.sound]
+'MUMUP.independentUpdates' does not depend on any axioms
+'MUMUP.fullyIndependent' depends on axioms: [propext, Quot.sound]
+'MUMUP.eliminationConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.MUMUP_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.MUMUP_unsatCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem MUMUP.MUMUP_correct : ∀ {n : ℕ} (φ : CNF n), compressedDecision φ = true ↔ SAT φ :=
+fun {n} φ =>
+  id
+    { mp := fun h => (MUMUP_globalPreservation φ).mp (Exists.intro (fun x => false) h),
+      mpr := fun h =>
+        Exists.casesOn ((MUMUP_globalPreservation φ).mpr h) fun a ha =>
+          Eq.mpr (id (congrArg (fun _a => _a = true) (eliminationConstant φ (fun x => false) a))) ha }
+theorem MUMUP.MUMUP_unsatCorrect : ∀ {n : ℕ} (φ : CNF n), compressedDecision φ = false ↔ ¬SAT φ :=
+fun {n} φ =>
+  {
+    mp := fun h hs =>
+      have ht := (MUMUP_correct φ).mpr hs;
+      False.elim (noConfusion_of_Nat Bool.ctorIdx (Eq.mp (congrArg (fun _a => _a = true) h) ht)),
+    mpr := fun h =>
+      Bool.casesOn (motive := fun t => compressedDecision φ = t → compressedDecision φ = false) (compressedDecision φ)
+        (fun h =>
+          Eq.ndrec (motive := fun x => compressedDecision φ = x → x = false) (fun hd => Eq.refl false) (Eq.symm h)
+            (Eq.refl (compressedDecision φ)))
+        (fun h_1 =>
+          Eq.ndrec (motive := fun x => compressedDecision φ = x → x = false)
+            (fun hd => False.elim (h ((MUMUP_correct φ).mp hd))) (Eq.symm h_1) (Eq.refl (compressedDecision φ)))
+        (Eq.refl (compressedDecision φ)) }
+'MUMUP.recoverStepCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.recoverRecursiveIdentity' depends on axioms: [propext, Quot.sound]
+'MUMUP.historyRecoveryCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.originalRecoveryCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.recoveredWitnessCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.certifiedRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+[true, true, false]
+true
+'MUMUP.constantProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.constantFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.historyFinalCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.historyDecisionIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.historySATCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.historyUNSATCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.MUMUP_witnessCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.MUMUP_certifiedSolver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.MUMUP_finalSolver' depends on axioms: [propext, Classical.choice, Quot.sound]
+some [true, true, false]
+none
+some [false, false, false, false, false, false, false, false, false, false]
+11
+3
+MUMUP.DAGNode.constant true
+MUMUP.DAGNode.constant true
+2001
+true
+false
+true
+false
+true
+true
+true
+true
+[11, 10, 4]
+[3]
+[2001]
+'MUMUP.substituteDAGNode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.dagProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.dagElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.dagDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+{ inputLiterals := 6,
+  initialNodes := 11,
+  projections := 2,
+  substitutions := 42,
+  projectionOrs := 2,
+  peakNodes := 11,
+  finalNodes := 4,
+  decision := true }
+{ inputLiterals := 2,
+  initialNodes := 3,
+  projections := 0,
+  substitutions := 0,
+  projectionOrs := 0,
+  peakNodes := 3,
+  finalNodes := 3,
+  decision := false }
+{ inputLiterals := 2000,
+  initialNodes := 2001,
+  projections := 0,
+  substitutions := 0,
+  projectionOrs := 0,
+  peakNodes := 2001,
+  finalNodes := 2001,
+  decision := true }
+44
+22
+false
+true
+true
+'MUMUP.dagStatistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.measuredProjectionWork' does not depend on any axioms
+'MUMUP.projectionWithinBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+true
+true
+true
+true
+32
+0
+0
+false
+true
+true
+'MUMUP.dagDependencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.incrementalProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.incrementalElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.incrementalDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+true
+true
+[6, 6, 6]
+2
+'MUMUP.buildReverseIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.propagateAffected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.indexedAffected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.indexedDependencyAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+true
+true
+true
+true
+26
+0
+0
+false
+true
+true
+'MUMUP.sparseMapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.sparseProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.sparseElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.sparseDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.existentialAbsorptionOr' does not depend on any axioms
+'MUMUP.existentialAbsorptionAnd' does not depend on any axioms
+'MUMUP.existentialFactorAnd' does not depend on any axioms
+'MUMUP.existentialFactorOr' does not depend on any axioms
+'MUMUP.independentFactorAnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.independentFactorOr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.independentProjectionIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+true
+true
+true
+true
+26
+0
+0
+false
+true
+true
+'MUMUP.algebraicSparseProject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.algebraicSparseProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.algebraicSparseElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.algebraicSparseDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+true
+true
+true
+true
+25
+0
+0
+false
+true
+true
+'MUMUP.existentialDistributionOr' does not depend on any axioms
+'MUMUP.projectionDistributionOr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.distributedProject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.distributedDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+true
+true
+true
+true
+true
+25
+0
+7
+12
+false
+true
+'MUMUP.activePolarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.singleSparseSubstitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.pureLiteralProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.pureLiteralDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+true
+true
+true
+true
+true
+[0, 1]
+[0, 1]
+25
+25
+7
+7
+false
+true
+'MUMUP.variableProjectionScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.selectBestVariable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.dynamicElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.dynamicDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+true
+true
+false
+true
+true
+true
+25
+25
+13
+15
+33
+15
+false
+true
+true
+'MUMUP.unitPositiveIdentity' does not depend on any axioms
+'MUMUP.unitNegativeIdentity' does not depend on any axioms
+'MUMUP.findForcedLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.forcedProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.forcedElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.forcedDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+820
+757
+{ instances := 820, sat := 449, unsat := 371, disagreements := 0, boundViolations := 0, maxWork := 16, maxExcess := 0 }
+{ instances := 757, sat := 697, unsat := 60, disagreements := 0, boundViolations := 0, maxWork := 12, maxExcess := 0 }
+none
+none
+none
+none
+'MUMUP.validationClauses' does not depend on any axioms
+'MUMUP.validationFormulas' does not depend on any axioms
+'MUMUP.validateHybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.firstDisagreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+{ instances := 20440,
+  sat := 17679,
+  unsat := 2761,
+  disagreements := 0,
+  boundViolations := 440,
+  maxWork := 36,
+  maxExcess := 10 }
+{ instances := 6643,
+  sat := 6473,
+  unsat := 170,
+  disagreements := 0,
+  boundViolations := 0,
+  maxWork := 12,
+  maxExcess := 0 }
+{ instances := 59293,
+  sat := 58797,
+  unsat := 496,
+  disagreements := 0,
+  boundViolations := 0,
+  maxWork := 12,
+  maxExcess := 0 }
+some [[{ var := 1, positive := true }, { var := 2, positive := true }],
+ [{ var := 0, positive := true }, { var := 2, positive := true }],
+ [{ var := 0, positive := false }, { var := 1, positive := false }, { var := 2, positive := false }]]
+none
+none
+none
+none
+none
+some ([[{ var := 0, positive := true }, { var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 1, positive := false }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := true }, { var := 2, positive := false }]],
+ 36,
+ 26)
+some ([[{ var := 1, positive := true }, { var := 2, positive := true }, { var := 3, positive := true }],
+  [{ var := 1, positive := false }, { var := 2, positive := false }, { var := 3, positive := false }]],
+ 12,
+ 22)
+some ([[{ var := 2, positive := true }, { var := 3, positive := true }, { var := 4, positive := true }],
+  [{ var := 2, positive := false }, { var := 3, positive := false }, { var := 4, positive := false }]],
+ 12,
+ 22)
+'MUMUP.extendedValidation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.hardestInstance' depends on axioms: [propext, Classical.choice, Quot.sound]
+440
+440
+0
+[[[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }, { var := 2, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }, { var := 2, positive := true }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }, { var := 2, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 1, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }, { var := 2, positive := false }]]]
+[{ literals := 7, clauses := 3, work := 25, bound := 24, excess := 1, satisfiable := true, order := [0, 1] },
+ { literals := 6, clauses := 3, work := 23, bound := 22, excess := 1, satisfiable := true, order := [0, 1] },
+ { literals := 7, clauses := 3, work := 25, bound := 24, excess := 1, satisfiable := true, order := [0, 1] },
+ { literals := 7, clauses := 3, work := 25, bound := 24, excess := 1, satisfiable := true, order := [0, 1] },
+ { literals := 7, clauses := 3, work := 25, bound := 24, excess := 1, satisfiable := true, order := [0, 1] }]
+some ([[{ var := 0, positive := true }, { var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 1, positive := false }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := true }]],
+ { literals := 7, clauses := 3, work := 34, bound := 24, excess := 10, satisfiable := true, order := [0, 1] })
+{ literals := 6, clauses := 3, work := 25, bound := 22, excess := 3, satisfiable := true, order := [0, 1] }
+'MUMUP.boundViolations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.analyzeCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.worstCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+25
+24
+'MUMUP.resolutionIdentity' does not depend on any axioms
+'MUMUP.xorRecognition' does not depend on any axioms
+'MUMUP.counterexampleReduction' does not depend on any axioms
+false
+true
+'MUMUP.complementaryResolution' does not depend on any axioms
+'MUMUP.complementaryResolutionContext' does not depend on any axioms
+'MUMUP.complementaryResidual' does not depend on any axioms
+'MUMUP.complementaryWitness' does not depend on any axioms
+'MUMUP.resolutionWitness' does not depend on any axioms
+'MUMUP.resolutionWitnessCorrect' does not depend on any axioms
+true
+some 2
+'MUMUP.complementaryAssignmentValue' depends on axioms: [propext]
+[[{ var := 1, positive := true }, { var := 2, positive := true }],
+ [{ var := 2, positive := false }, { var := 2, positive := true }],
+ [{ var := 2, positive := true }, { var := 1, positive := false }, { var := 2, positive := false }]]
+true
+true
+'MUMUP.substituteComplementLiteralCorrect' depends on axioms: [propext]
+'MUMUP.substituteComplementClauseCorrect' depends on axioms: [propext]
+'MUMUP.substituteComplementCNFCorrect' depends on axioms: [propext]
+'MUMUP.substitutionSATSound' depends on axioms: [propext]
+[[{ var := 1, positive := true }, { var := 2, positive := true }]]
+7
+2
+25
+2
+true
+'MUMUP.signedLiteralPresent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.tautologicalClauseCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.removeTautologiesCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.removeTautologiesSAT' depends on axioms: [propext, Classical.choice, Quot.sound]
+some (1, 2)
+[[{ var := 0, positive := true }, { var := 2, positive := true }]]
+true
+true
+false
+'MUMUP.automaticReductionSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.complementaryHybridCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+{ instances := 2,
+  reductions := 1,
+  fastSuccesses := 2,
+  fallbacks := 0,
+  disagreements := 0,
+  previousViolations := 2,
+  remainingViolations := 1,
+  previousWork := 50,
+  newWork := 27,
+  maxExcess := 3 }
+{ instances := 440,
+  reductions := 248,
+  fastSuccesses := 440,
+  fallbacks := 0,
+  disagreements := 0,
+  previousViolations := 440,
+  remainingViolations := 192,
+  previousWork := 11944,
+  newWork := 5556,
+  maxExcess := 10 }
+'MUMUP.validateComplementReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+192
+192
+0
+[[[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }, { var := 2, positive := true }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 1, positive := false }],
+  [{ var := 0, positive := false }, { var := 2, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 1, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := true }, { var := 2, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 2, positive := false }],
+  [{ var := 0, positive := true }, { var := 1, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := true }, { var := 1, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }, { var := 2, positive := true }]]]
+some ([[{ var := 0, positive := true }, { var := 1, positive := true }, { var := 2, positive := false }],
+  [{ var := 1, positive := false }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := true }]],
+ { literals := 7, clauses := 3, work := 34, bound := 24, excess := 10, satisfiable := true, order := [0, 1] })
+'MUMUP.remainingComplementViolations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.remainingWithoutPartner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.remainingWithPartner' depends on axioms: [propext, Classical.choice, Quot.sound]
+none
+[[{ var := 1, positive := true }, { var := 2, positive := true }],
+ [{ var := 0, positive := true }, { var := 2, positive := false }],
+ [{ var := 0, positive := false }, { var := 1, positive := false }]]
+23
+23
+144
+'MUMUP.equalityAssignmentValue' depends on axioms: [propext]
+'MUMUP.equalityResolution' does not depend on any axioms
+{ instances := 192,
+  recognized := 144,
+  reductions := 144,
+  disagreements := 0,
+  remainingViolations := 48,
+  previousWork := 5074,
+  newWork := 1438,
+  maxExcess := 3 }
+'MUMUP.equalityLiteralCorrect' depends on axioms: [propext]
+'MUMUP.equalityClauseCorrect' depends on axioms: [propext]
+'MUMUP.equalityCNFCorrect' depends on axioms: [propext]
+'MUMUP.equalitySATSound' depends on axioms: [propext]
+'MUMUP.automaticEqualitySound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.equalityHybridCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+48
+48
+[[[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 1, positive := false }],
+  [{ var := 0, positive := false }, { var := 2, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 2, positive := false }],
+  [{ var := 0, positive := true }, { var := 1, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := true }, { var := 2, positive := true }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := true }, { var := 1, positive := false }],
+  [{ var := 0, positive := false }, { var := 2, positive := true }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 1, positive := false }]],
+ [[{ var := 1, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }],
+  [{ var := 0, positive := true }, { var := 2, positive := true }]],
+ [[{ var := 1, positive := false }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := true }]],
+ [[{ var := 1, positive := false }, { var := 2, positive := true }],
+  [{ var := 0, positive := true }, { var := 1, positive := true }],
+  [{ var := 0, positive := false }, { var := 2, positive := false }]]]
+some ([[{ var := 0, positive := true }, { var := 2, positive := true }],
+  [{ var := 1, positive := true }, { var := 2, positive := false }],
+  [{ var := 0, positive := false }, { var := 1, positive := false }]],
+ { literals := 6, clauses := 3, work := 25, bound := 22, excess := 3, satisfiable := true, order := [0, 1] })
+'MUMUP.triangularProjection' does not depend on any axioms
+'MUMUP.triangularWitnessCorrect' does not depend on any axioms
+'MUMUP.triangularExistential' does not depend on any axioms
+[[{ var := 2, positive := false }, { var := 1, positive := false }],
+ [{ var := 1, positive := true }, { var := 2, positive := true }]]
+23
+11
+{ instances := 48,
+  reductions := 48,
+  disagreements := 0,
+  previousViolations := 48,
+  remainingViolations := 0,
+  previousWork := 1168,
+  newWork := 528,
+  maxExcess := 0 }
+'MUMUP.triangularContextIdentity' does not depend on any axioms
+'MUMUP.triangularContextWitness' does not depend on any axioms
+{ instances := 440, sat := 440, unsat := 0, disagreements := 0, boundViolations := 0, maxWork := 11, maxExcess := 0 }
+{ instances := 20440,
+  sat := 17679,
+  unsat := 2761,
+  disagreements := 0,
+  boundViolations := 0,
+  maxWork := 11,
+  maxExcess := 0 }
+{ instances := 538084,
+  sat := 516289,
+  unsat := 21795,
+  disagreements := 0,
+  boundViolations := 0,
+  maxWork := 13,
+  maxExcess := 0 }
+'MUMUP.unifiedDecisionCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+check              L 30- 32  51 tokens
+var                L 34- 34  25 tokens
+has                L 35- 35  40 tokens
+clean              L 36- 40  82 tokens
+pair               L 43- 52 235 tokens
+triangle           L 53- 65 311 tokens
+reduce             L 66- 66  37 tokens
+less               L 69- 69  41 tokens
+eq                 L 70- 70  31 tokens
+require            L 76- 76  22 tokens
+valid              L 77- 82  82 tokens
+intern             L 83- 92 192 tokens
+constant           L 93- 93  23 tokens
+atom               L 94- 94  28 tokens
+smart              L 95-102 121 tokens
+compressed         L103-107  96 tokens
+rewrite            L110-120 238 tokens
+evaluate           L121-132 186 tokens
+invariant          L135-139  87 tokens
+build              L140-143 101 tokens
+compress           L144-144  20 tokens
+project            L145-145  48 tokens
+decide             L146-148  76 tokens
+solve              L150-155  82 tokens
+functions 24 tokens 2255

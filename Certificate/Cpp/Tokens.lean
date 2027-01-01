@@ -1,0 +1,85 @@
+-- Generated from the C++17 token stream using scripts/tokens.py.
+import Certificate.Cpp.Render
+namespace MUMUP.Native.Cpp.Source
+set_option maxRecDepth 32000
+set_option maxHeartbeats 8000000
+
+def supplied : Fn → Tokens
+  | .check => ["void", "check", "(", ")", "{", "if", "(", "++", "ticks", "%", "1024", "==", "0", "&&", "ms", "&&", "std", "::", "chrono", "::", "duration", "<", "double", ",", "std", "::", "milli", ">", "(", "Clock", "::", "now", "(", ")", "-", "start", ")", ".", "count", "(", ")", ">=", "ms", ")", "throw", "Limit", "(", "\"time limit\"", ")", ";", "}"]
+  | .var => ["static", "Id", "var", "(", "Lit", "x", ")", "{", "return", "static_cast", "<", "Id", ">", "(", "x", "<", "0", "?", "-", "x", ":", "x", ")", ";", "}"]
+  | .has => ["static", "bool", "has", "(", "const", "Clause", "&", "c", ",", "Lit", "x", ")", "{", "return", "std", "::", "find", "(", "c", ".", "begin", "(", ")", ",", "c", ".", "end", "(", ")", ",", "x", ")", "!=", "c", ".", "end", "(", ")", ";", "}"]
+  | .clean => ["static", "CNF", "clean", "(", "const", "CNF", "&", "f", ",", "Budget", "&", "b", ")", "{", "CNF", "r", ";", "for", "(", "const", "auto", "&", "c", ":", "f", ")", "{", "bool", "taut", "=", "false", ";", "for", "(", "Lit", "x", ":", "c", ")", "{", "b", ".", "check", "(", ")", ";", "if", "(", "has", "(", "c", ",", "-", "x", ")", ")", "{", "taut", "=", "true", ";", "break", ";", "}", "}", "if", "(", "!", "taut", ")", "r", ".", "push_back", "(", "c", ")", ";", "}", "return", "r", ";", "}"]
+  | .pair => ["static", "CNF", "pairReduce", "(", "const", "CNF", "&", "f", ",", "bool", "equal", ",", "Budget", "&", "b", ")", "{", "for", "(", "const", "auto", "&", "p", ":", "f", ")", "for", "(", "const", "auto", "&", "q", ":", "f", ")", "{", "b", ".", "check", "(", ")", ";", "for", "(", "Lit", "i", ":", "p", ")", "{", "if", "(", "i", "<=", "0", "||", "!", "has", "(", "q", ",", "-", "i", ")", ")", "continue", ";", "Id", "best", "=", "0", ";", "for", "(", "Lit", "j", ":", "p", ")", "{", "b", ".", "check", "(", ")", ";", "if", "(", "var", "(", "j", ")", "!=", "var", "(", "i", ")", "&&", "(", "equal", "?", "j", "<", "0", ":", "j", ">", "0", ")", "&&", "has", "(", "q", ",", "-", "j", ")", "&&", "(", "!", "best", "||", "var", "(", "j", ")", "<", "best", ")", ")", "best", "=", "var", "(", "j", ")", ";", "}", "if", "(", "best", ")", "{", "CNF", "r", "=", "f", ";", "for", "(", "auto", "&", "c", ":", "r", ")", "for", "(", "Lit", "&", "x", ":", "c", ")", "{", "b", ".", "check", "(", ")", ";", "if", "(", "var", "(", "x", ")", "==", "var", "(", "i", ")", ")", "{", "Lit", "v", "=", "static_cast", "<", "Lit", ">", "(", "best", ")", ";", "x", "=", "(", "x", ">", "0", "?", "v", ":", "-", "v", ")", ";", "if", "(", "!", "equal", ")", "x", "=", "-", "x", ";", "}", "}", "return", "clean", "(", "r", ",", "b", ")", ";", "}", "}", "}", "return", "f", ";", "}"]
+  | .triangle => ["static", "CNF", "triangle", "(", "const", "CNF", "&", "f", ",", "Budget", "&", "b", ")", "{", "CNF", "c", "=", "clean", "(", "f", ",", "b", ")", ";", "struct", "Occ", "{", "Id", "p", "=", "0", ",", "q", "=", "0", ",", "pi", "=", "0", ",", "qi", "=", "0", ";", "}", ";", "std", "::", "map", "<", "Id", ",", "Occ", ">", "occurrences", ";", "for", "(", "Id", "k", "=", "0", ";", "k", "<", "c", ".", "size", "(", ")", ";", "++", "k", ")", "for", "(", "Lit", "x", ":", "c", "[", "k", "]", ")", "{", "b", ".", "check", "(", ")", ";", "auto", "&", "o", "=", "occurrences", "[", "var", "(", "x", ")", "]", ";", "if", "(", "x", ">", "0", ")", "{", "if", "(", "!", "o", ".", "p", "||", "o", ".", "pi", "!=", "k", ")", "{", "++", "o", ".", "p", ";", "o", ".", "pi", "=", "k", ";", "}", "}", "else", "if", "(", "!", "o", ".", "q", "||", "o", ".", "qi", "!=", "k", ")", "{", "++", "o", ".", "q", ";", "o", ".", "qi", "=", "k", ";", "}", "}", "for", "(", "auto", "[", "i", ",", "o", "]", ":", "occurrences", ")", "if", "(", "o", ".", "p", "==", "1", "&&", "o", ".", "q", "==", "1", ")", "{", "Clause", "r", ";", "for", "(", "Lit", "x", ":", "c", "[", "o", ".", "pi", "]", ")", "if", "(", "var", "(", "x", ")", "!=", "i", ")", "r", ".", "push_back", "(", "x", ")", ";", "for", "(", "Lit", "x", ":", "c", "[", "o", ".", "qi", "]", ")", "if", "(", "var", "(", "x", ")", "!=", "i", ")", "r", ".", "push_back", "(", "x", ")", ";", "CNF", "out", "{", "r", "}", ";", "for", "(", "Id", "k", "=", "0", ";", "k", "<", "c", ".", "size", "(", ")", ";", "++", "k", ")", "if", "(", "k", "!=", "o", ".", "pi", "&&", "k", "!=", "o", ".", "qi", ")", "out", ".", "push_back", "(", "c", "[", "k", "]", ")", ";", "return", "clean", "(", "out", ",", "b", ")", ";", "}", "return", "c", ";", "}"]
+  | .reduce => ["static", "CNF", "unifiedReduction", "(", "const", "CNF", "&", "f", ",", "Budget", "&", "b", ")", "{", "return", "triangle", "(", "pairReduce", "(", "pairReduce", "(", "f", ",", "false", ",", "b", ")", ",", "true", ",", "b", ")", ",", "b", ")", ";", "}"]
+  | .less => ["bool", "operator", "<", "(", "const", "Key", "&", "x", ")", "const", "{", "return", "std", "::", "tie", "(", "tag", ",", "a", ",", "b", ")", "<", "std", "::", "tie", "(", "x", ".", "tag", ",", "x", ".", "a", ",", "x", ".", "b", ")", ";", "}"]
+  | .eq => ["bool", "operator", "==", "(", "const", "Key", "&", "x", ")", "const", "{", "return", "tag", "==", "x", ".", "tag", "&&", "a", "==", "x", ".", "a", "&&", "b", "==", "x", ".", "b", ";", "}"]
+  | .require => ["static", "void", "require", "(", "bool", "h", ")", "{", "if", "(", "!", "h", ")", "throw", "std", "::", "logic_error", "(", "\"arena invariant failure\"", ")", ";", "}"]
+  | .valid => ["bool", "valid", "(", "Key", "k", ",", "Id", "id", ")", "const", "{", "switch", "(", "k", ".", "tag", ")", "{", "case", "0", ":", "return", "k", ".", "a", "<=", "1", "&&", "k", ".", "b", "==", "0", ";", "case", "1", ":", "return", "k", ".", "a", ">=", "1", "&&", "k", ".", "a", "<=", "n", "&&", "k", ".", "b", "<=", "1", ";", "case", "2", ":", "case", "3", ":", "return", "k", ".", "a", "<", "id", "&&", "k", ".", "b", "<", "id", ";", "default", ":", "return", "false", ";", "}", "}"]
+  | .intern => ["Id", "intern", "(", "Key", "k", ")", "{", "budget", ".", "check", "(", ")", ";", "require", "(", "valid", "(", "k", ",", "nodes", ".", "size", "(", ")", ")", ")", ";", "require", "(", "index", ".", "size", "(", ")", "==", "nodes", ".", "size", "(", ")", ")", ";", "auto", "it", "=", "index", ".", "find", "(", "k", ")", ";", "if", "(", "it", "!=", "index", ".", "end", "(", ")", ")", "{", "require", "(", "it", "->", "second", "<", "nodes", ".", "size", "(", ")", "&&", "nodes", "[", "it", "->", "second", "]", "==", "k", ")", ";", "return", "it", "->", "second", ";", "}", "if", "(", "budget", ".", "maxNodes", "&&", "nodes", ".", "size", "(", ")", ">=", "budget", ".", "maxNodes", ")", "throw", "Limit", "(", "\"node limit\"", ")", ";", "Id", "id", "=", "nodes", ".", "size", "(", ")", ";", "nodes", ".", "push_back", "(", "k", ")", ";", "try", "{", "auto", "r", "=", "index", ".", "emplace", "(", "k", ",", "id", ")", ";", "require", "(", "r", ".", "second", "&&", "r", ".", "first", "->", "second", "==", "id", ")", ";", "}", "catch", "(", "...", ")", "{", "nodes", ".", "pop_back", "(", ")", ";", "throw", ";", "}", "require", "(", "index", ".", "size", "(", ")", "==", "nodes", ".", "size", "(", ")", ")", ";", "return", "id", ";", "}"]
+  | .constant => ["Id", "constant", "(", "bool", "b", ")", "{", "return", "intern", "(", "{", "0", ",", "Id", "(", "b", ")", ",", "0", "}", ")", ";", "}"]
+  | .atom => ["Id", "atom", "(", "Lit", "l", ")", "{", "return", "intern", "(", "{", "1", ",", "var", "(", "l", ")", ",", "Id", "(", "l", ">", "0", ")", "}", ")", ";", "}"]
+  | .smart => ["Id", "smart", "(", "unsigned", "t", ",", "Id", "p", ",", "Id", "q", ")", "{", "Key", "a", "=", "nodes", ".", "at", "(", "p", ")", ",", "b", "=", "nodes", ".", "at", "(", "q", ")", ";", "require", "(", "t", "==", "2", "||", "t", "==", "3", ")", ";", "Id", "absorbing", "=", "(", "t", "==", "3", ")", ";", "if", "(", "a", ".", "tag", "==", "0", "&&", "a", ".", "a", "==", "absorbing", ")", "return", "p", ";", "if", "(", "b", ".", "tag", "==", "0", "&&", "b", ".", "a", "==", "absorbing", ")", "return", "q", ";", "if", "(", "a", ".", "tag", "==", "0", ")", "return", "q", ";", "if", "(", "b", ".", "tag", "==", "0", ")", "return", "p", ";", "return", "intern", "(", "{", "t", ",", "p", ",", "q", "}", ")", ";", "}"]
+  | .compressed => ["Id", "compressed", "(", "unsigned", "t", ",", "Id", "p", ",", "Id", "q", ")", "{", "budget", ".", "check", "(", ")", ";", "if", "(", "p", "==", "q", ")", "return", "p", ";", "Key", "a", "=", "nodes", ".", "at", "(", "p", ")", ",", "b", "=", "nodes", ".", "at", "(", "q", ")", ";", "if", "(", "a", ".", "tag", "==", "1", "&&", "b", ".", "tag", "==", "1", "&&", "a", ".", "a", "==", "b", ".", "a", "&&", "a", ".", "b", "!=", "b", ".", "b", ")", "return", "constant", "(", "t", "==", "3", ")", ";", "return", "smart", "(", "t", ",", "p", ",", "q", ")", ";", "}"]
+  | .rewrite => ["Id", "rewrite", "(", "Id", "root", ",", "Id", "i", ",", "bool", "value", ",", "bool", "substitution", ")", "{", "struct", "Frame", "{", "Id", "id", ",", "left", ";", "unsigned", "phase", ";", "}", ";", "std", "::", "vector", "<", "Frame", ">", "stack", "{", "{", "root", ",", "0", ",", "0", "}", "}", ";", "Id", "result", "=", "0", ";", "while", "(", "!", "stack", ".", "empty", "(", ")", ")", "{", "budget", ".", "check", "(", ")", ";", "auto", "&", "f", "=", "stack", ".", "back", "(", ")", ";", "Key", "k", "=", "nodes", ".", "at", "(", "f", ".", "id", ")", ";", "if", "(", "k", ".", "tag", "<", "2", ")", "{", "result", "=", "(", "substitution", "&&", "k", ".", "tag", "==", "1", "&&", "k", ".", "a", "==", "i", ")", "?", "constant", "(", "k", ".", "b", "?", "value", ":", "!", "value", ")", ":", "f", ".", "id", ";", "stack", ".", "pop_back", "(", ")", ";", "}", "else", "if", "(", "f", ".", "phase", "==", "0", ")", "{", "f", ".", "phase", "=", "1", ";", "stack", ".", "push_back", "(", "{", "k", ".", "a", ",", "0", ",", "0", "}", ")", ";", "}", "else", "if", "(", "f", ".", "phase", "==", "1", ")", "{", "f", ".", "left", "=", "result", ";", "f", ".", "phase", "=", "2", ";", "stack", ".", "push_back", "(", "{", "k", ".", "b", ",", "0", ",", "0", "}", ")", ";", "}", "else", "{", "result", "=", "compressed", "(", "k", ".", "tag", ",", "f", ".", "left", ",", "result", ")", ";", "stack", ".", "pop_back", "(", ")", ";", "}", "}", "return", "result", ";", "}"]
+  | .evaluate => ["bool", "evaluate", "(", "Id", "root", ",", "const", "std", "::", "vector", "<", "unsigned", "char", ">", "*", "assignment", "=", "nullptr", ")", "{", "std", "::", "vector", "<", "unsigned", "char", ">", "values", "(", "root", "+", "1", ")", ";", "for", "(", "Id", "j", "=", "0", ";", "j", "<=", "root", ";", "++", "j", ")", "{", "budget", ".", "check", "(", ")", ";", "Key", "k", "=", "nodes", "[", "j", "]", ";", "switch", "(", "k", ".", "tag", ")", "{", "case", "0", ":", "values", "[", "j", "]", "=", "k", ".", "a", ";", "break", ";", "case", "1", ":", "values", "[", "j", "]", "=", "(", "assignment", "?", "bool", "(", "assignment", "->", "at", "(", "k", ".", "a", ")", ")", ":", "false", ")", "==", "bool", "(", "k", ".", "b", ")", ";", "break", ";", "case", "2", ":", "values", "[", "j", "]", "=", "values", "[", "k", ".", "a", "]", "&&", "values", "[", "k", ".", "b", "]", ";", "break", ";", "case", "3", ":", "values", "[", "j", "]", "=", "values", "[", "k", ".", "a", "]", "||", "values", "[", "k", ".", "b", "]", ";", "break", ";", "default", ":", "throw", "std", "::", "logic_error", "(", "\"bad tag\"", ")", ";", "}", "}", "return", "values", "[", "root", "]", ";", "}"]
+  | .invariant => ["void", "checkInvariant", "(", ")", "const", "{", "require", "(", "index", ".", "size", "(", ")", "==", "nodes", ".", "size", "(", ")", ")", ";", "for", "(", "Id", "j", "=", "0", ";", "j", "<", "nodes", ".", "size", "(", ")", ";", "++", "j", ")", "{", "Key", "k", "=", "nodes", "[", "j", "]", ";", "require", "(", "valid", "(", "k", ",", "j", ")", ")", ";", "auto", "it", "=", "index", ".", "find", "(", "k", ")", ";", "require", "(", "it", "!=", "index", ".", "end", "(", ")", "&&", "it", "->", "second", "==", "j", ")", ";", "}", "}"]
+  | .build => ["Id", "build", "(", "const", "CNF", "&", "f", ")", "{", "Id", "root", "=", "constant", "(", "true", ")", ";", "for", "(", "auto", "c", "=", "f", ".", "rbegin", "(", ")", ";", "c", "!=", "f", ".", "rend", "(", ")", ";", "++", "c", ")", "{", "Id", "r", "=", "constant", "(", "false", ")", ";", "for", "(", "auto", "l", "=", "c", "->", "rbegin", "(", ")", ";", "l", "!=", "c", "->", "rend", "(", ")", ";", "++", "l", ")", "r", "=", "smart", "(", "3", ",", "atom", "(", "*", "l", ")", ",", "r", ")", ";", "root", "=", "smart", "(", "2", ",", "r", ",", "root", ")", ";", "}", "return", "root", ";", "}"]
+  | .compress => ["Id", "compress", "(", "Id", "e", ")", "{", "return", "rewrite", "(", "e", ",", "0", ",", "false", ",", "false", ")", ";", "}"]
+  | .project => ["Id", "project", "(", "Id", "e", ",", "Id", "i", ")", "{", "Id", "p", "=", "rewrite", "(", "e", ",", "i", ",", "false", ",", "true", ")", ",", "q", "=", "rewrite", "(", "e", ",", "i", ",", "true", ",", "true", ")", ";", "return", "compressed", "(", "3", ",", "p", ",", "q", ")", ";", "}"]
+  | .decide => ["bool", "decide", "(", "const", "CNF", "&", "f", ")", "{", "Id", "e", "=", "compress", "(", "build", "(", "f", ")", ")", ";", "if", "(", "budget", ".", "audit", ")", "checkInvariant", "(", ")", ";", "for", "(", "Id", "i", "=", "1", ";", "i", "<=", "n", ";", "++", "i", ")", "{", "e", "=", "project", "(", "e", ",", "i", ")", ";", "if", "(", "budget", ".", "audit", ")", "checkInvariant", "(", ")", ";", "}", "checkInvariant", "(", ")", ";", "return", "evaluate", "(", "e", ")", ";", "}"]
+  | .solve => ["static", "bool", "solve", "(", "const", "Input", "&", "in", ",", "Budget", "&", "b", ")", "{", "CNF", "reduced", "=", "unifiedReduction", "(", "in", ".", "f", ",", "b", ")", ";", "Arena", "red", "(", "in", ".", "n", ",", "b", ")", ";", "bool", "test", "=", "red", ".", "decide", "(", "reduced", ")", ";", "Arena", "orig", "(", "in", ".", "n", ",", "b", ")", ";", "if", "(", "test", ")", "return", "orig", ".", "decide", "(", "in", ".", "f", ")", ";", "else", "return", "orig", ".", "decide", "(", "in", ".", "f", ")", ";", "}"]
+
+theorem tokens_check : render program false .check = supplied .check := by rfl
+theorem tokens_var : render program false .var = supplied .var := by rfl
+theorem tokens_has : render program false .has = supplied .has := by rfl
+theorem tokens_clean : render program false .clean = supplied .clean := by rfl
+theorem tokens_pair : render program false .pair = supplied .pair := by rfl
+theorem tokens_triangle : render program false .triangle = supplied .triangle := by rfl
+theorem tokens_reduce : render program false .reduce = supplied .reduce := by rfl
+theorem tokens_less : render program false .less = supplied .less := by rfl
+theorem tokens_eq : render program false .eq = supplied .eq := by rfl
+theorem tokens_require : render program false .require = supplied .require := by rfl
+theorem tokens_valid : render program false .valid = supplied .valid := by rfl
+theorem tokens_intern : render program false .intern = supplied .intern := by rfl
+theorem tokens_constant : render program false .constant = supplied .constant := by rfl
+theorem tokens_atom : render program false .atom = supplied .atom := by rfl
+theorem tokens_smart : render program false .smart = supplied .smart := by rfl
+theorem tokens_compressed : render program false .compressed = supplied .compressed := by rfl
+theorem tokens_rewrite : render program false .rewrite = supplied .rewrite := by rfl
+theorem tokens_evaluate : render program false .evaluate = supplied .evaluate := by rfl
+theorem tokens_invariant : render program false .invariant = supplied .invariant := by rfl
+theorem tokens_build : render program false .build = supplied .build := by rfl
+theorem tokens_compress : render program false .compress = supplied .compress := by rfl
+theorem tokens_project : render program false .project = supplied .project := by rfl
+theorem tokens_decide : render program false .decide = supplied .decide := by rfl
+theorem tokens_solve : render program false .solve = supplied .solve := by rfl
+
+theorem source_tokens : ∀ f, render program false f = supplied f
+  | .check => tokens_check
+  | .var => tokens_var
+  | .has => tokens_has
+  | .clean => tokens_clean
+  | .pair => tokens_pair
+  | .triangle => tokens_triangle
+  | .reduce => tokens_reduce
+  | .less => tokens_less
+  | .eq => tokens_eq
+  | .require => tokens_require
+  | .valid => tokens_valid
+  | .intern => tokens_intern
+  | .constant => tokens_constant
+  | .atom => tokens_atom
+  | .smart => tokens_smart
+  | .compressed => tokens_compressed
+  | .rewrite => tokens_rewrite
+  | .evaluate => tokens_evaluate
+  | .invariant => tokens_invariant
+  | .build => tokens_build
+  | .compress => tokens_compress
+  | .project => tokens_project
+  | .decide => tokens_decide
+  | .solve => tokens_solve
+
+#print axioms source_tokens
+end MUMUP.Native.Cpp.Source
