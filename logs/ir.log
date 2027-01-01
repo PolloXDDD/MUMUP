@@ -1,0 +1,40 @@
+Archive
+native_var coverage unsat
+native_var path0 unsat
+native_eq coverage unsat
+native_eq path0 unsat
+native_lt coverage unsat
+native_lt path0 unsat
+native_lt path1 unsat
+native_lt path2 unsat
+native_lt path3 unsat
+native_valid coverage unsat
+native_valid path0 unsat
+native_valid path1 unsat
+native_valid path2 unsat
+native_valid path3 unsat
+native_valid path4 unsat
+15/15 source-derived bit-vector obligations passed
+source SHA256: b58a97822493a88887026121f569a2d74aa52c5b3390a94948f0048e7efccfd2
+IR SHA256: 68e2d5576110ffecb4443a7cbac683654c01652c705147a9a8b742dedeede31f
+Identical to supplied SMT queries: True
+Recompiled
+native_var coverage unsat
+native_var path0 unsat
+native_eq coverage unsat
+native_eq path0 unsat
+native_lt coverage unsat
+native_lt path0 unsat
+native_lt path1 unsat
+native_lt path2 unsat
+native_lt path3 unsat
+native_valid coverage unsat
+native_valid path0 unsat
+native_valid path1 unsat
+native_valid path2 unsat
+native_valid path3 unsat
+native_valid path4 unsat
+15/15 source-derived bit-vector obligations passed
+source SHA256: b58a97822493a88887026121f569a2d74aa52c5b3390a94948f0048e7efccfd2
+IR SHA256: 245ab69cd0ba067bc94956c063aafe271910ebead2cc2b096d70fdf5c3049527
+Identical to supplied SMT queries: True

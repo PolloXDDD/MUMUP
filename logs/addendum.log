@@ -1,0 +1,6 @@
+'MUMUP.CppEquivalence.structuralEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.CppEquivalence.idEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.CppEquivalence.cppEliminateEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.CppEquivalence.cppLeanEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.CppEquivalence.cppSATCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.CppEquivalence.cppSuccessfulReturn' depends on axioms: [propext, Classical.choice, Quot.sound]

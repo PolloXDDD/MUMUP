@@ -1,0 +1,2 @@
+'MUMUP.MUMUP_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MUMUP.unifiedDecisionCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]

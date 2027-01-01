@@ -1,0 +1,40 @@
+01 UNSAT    empty arena forward invariant
+02 UNSAT    lookup hit returns valid identifier and exact key
+03 UNSAT    intern miss preserves old forward map
+04 UNSAT    intern miss adds new forward map
+05 UNSAT    intern miss preserves old reverse map
+06 UNSAT    intern miss adds new reverse map
+07 UNSAT    old missing map keys remain missing
+08 UNSAT    append preserves old nodes and topological validity
+09 UNSAT    append establishes new node validity
+10 UNSAT    forward invariant implies key uniqueness
+11 UNSAT    arbitrary index in enlarged arena is old or new
+12 UNSAT    binary interning uses valid preceding children
+13 UNSAT    constant interning uses valid key
+14 UNSAT    atom interning uses valid key
+15 UNSAT    decoded expression injectivity: inductive key step
+16 UNSAT    decoded leaf injectivity: no induction hypothesis
+17 UNSAT    decoded distinct node tags cannot be equal
+18 UNSAT    smart AND equals Lean ordered tree
+19 UNSAT    smart OR equals Lean ordered tree
+20 UNSAT    compressed operation equals Lean with canonical IDs
+21 UNSAT    complementary literal recognition agrees after decoding
+22 UNSAT    rewrite leaf exactly matches Lean substitution or compression
+23 UNSAT    rewrite phase 0 decreases work
+24 UNSAT    rewrite phase 1 decreases work
+25 UNSAT    rewrite phase 2 decreases work
+26 UNSAT    rewrite leaf decreases work
+27 UNSAT    topological evaluation reads initialized child positions
+28 UNSAT    signed literal negation and variable conversion are representable
+29 UNSAT    variable loop increment cannot wrap on 64-bit size_t
+30 UNSAT    one-based literal to Fin index
+31 UNSAT    key comparator is irreflexive
+32 UNSAT    key comparator is transitive
+33 UNSAT    map comparator equivalence is exact key equality
+34 UNSAT    rewrite phase 2 returns recursive expression
+35 UNSAT    evaluation write preserves completed prefix
+36 UNSAT    evaluation write establishes next prefix value
+37 UNSAT    evaluation binary case matches denotation under prefix invariant
+38 UNSAT    unifiedDecision result independent of reduction
+38/38 negated obligations UNSAT. No finite arena-size bound.
+C++ source SHA256: b58a97822493a88887026121f569a2d74aa52c5b3390a94948f0048e7efccfd2
