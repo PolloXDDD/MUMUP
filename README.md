@@ -14,8 +14,10 @@ The verification is in progress.
   for the fragment used in the solver. The bodies of 24 functions have been
   extracted and checked against Clang's tokens. Lean now checks the execution
   of [interning](Certificate/Cpp/Intern.lean),
-  [constant folding](Certificate/Cpp/Combine.lean), and the
-  [unbounded traversal loop](Certificate/Cpp/Rewrite.lean) under explicit
+  [constant folding](Certificate/Cpp/Combine.lean), the
+  [unbounded traversal loop](Certificate/Cpp/Rewrite.lean),
+  [reverse DAG construction](Certificate/Cpp/Build.lean), and
+  [compression and projection](Certificate/Cpp/Project.lean) under explicit
   arena and capacity preconditions. The remaining functions are in progress.
 * [The logs](logs) record the original Lean file running with Mathlib,
   the model build, and local SMT and LLVM checks. Those local checks do not
