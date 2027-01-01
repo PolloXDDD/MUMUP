@@ -1,0 +1,4 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+info: Certificate/Cpp/Safety.lean:77:0: 'MUMUP.Native.Cpp.Memory.source_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Cpp/Safety.lean:78:0: 'MUMUP.Native.Cpp.Memory.objects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (148 jobs).
