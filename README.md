@@ -16,7 +16,10 @@ library implementation and compiler remains a separate trust boundary.
   projection, and the ordered reduction pipeline.
 * [The C++ development](Certificate/Cpp) defines an operational semantics
   for the fragment used in the solver. The bodies of 24 functions have been
-  extracted and checked against Clang's tokens. Lean now checks the execution
+  extracted and checked against Clang's tokens. [The layout proof](Certificate/Cpp/File.lean)
+  connects all 2,431 core tokens, including aliases, class declarations and
+  the constructor, to the actual source text via Lean's `include_str`.
+  Lean checks the execution
   of [interning](Certificate/Cpp/Intern.lean),
   [constant folding](Certificate/Cpp/Combine.lean), the
   [unbounded traversal loop](Certificate/Cpp/Rewrite.lean),

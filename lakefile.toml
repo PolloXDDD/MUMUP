@@ -2,5 +2,12 @@ name = "mumup"
 version = "1.0.0"
 defaultTargets = ["Certificate"]
 
+# include_str reads this file during elaboration. Track it even in incremental builds.
+[[input_file]]
+name = "nativeSource"
+path = "MUMUP_solver.cpp"
+text = false
+
 [[lean_lib]]
 name = "Certificate"
+needs = ["nativeSource"]
