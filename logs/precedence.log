@@ -1,0 +1,5 @@
+Clang -std=c++17. Ignore locations, opaque node IDs and ParenExpr.
+Through solve, including type aliases, constructors and implicit conversions.
+Original       5251e3566f7f0f778ee138623dc4c6d092d7e9ac46169fb50fa7917185e876a7
+Parenthesized  5251e3566f7f0f778ee138623dc4c6d092d7e9ac46169fb50fa7917185e876a7
+Matched 17 top-level declarations.
