@@ -2,7 +2,11 @@
 
 This repository tracks the formal verification of the C++17 port of
 `MUMUP.unifiedDecision` from Lean 4. The supplied solver is unchanged.
-The verification is in progress.
+Lean now verifies the execution of `solve` in the repository's formal
+C++17 fragment. It assumes a valid in-memory CNF, 64-bit indices, the
+stated per-container space, successful allocations, and disabled resource
+limits. The proof covers either audit setting. The connection to the
+library implementation and compiler remains a separate trust boundary.
 
 ## What has been checked
 
@@ -21,8 +25,13 @@ The verification is in progress.
   [auditing](Certificate/Cpp/Audit.lean), [topological evaluation](Certificate/Cpp/Evaluate.lean),
   and [the decision loop](Certificate/Cpp/Decide.lean) under explicit
   arena and capacity preconditions. The [cleaning loop](Certificate/Cpp/Clean.lean)
-  and [both pair reductions](Certificate/Cpp/Pair.lean) are checked. The triangle
-  stage and outer call are in progress.
+  and [both pair reductions](Certificate/Cpp/Pair.lean) are checked. The [triangle
+  stage](Certificate/Cpp/Triangle.lean) completes [the ordered reduction](Certificate/Cpp/Reduction.lean).
+* [The source theorems](Certificate/Cpp/Solve.lean) prove that both calls
+  to `decide` finish and `solve` returns exactly `MUMUP.unifiedDecision`.
+  See `MUMUP.Native.Cpp.total_correct` for the signed input theorem and
+  `required` for its sufficient space bound. The bound counts elements of
+  each container, without modeling total allocated bytes.
 * [The logs](logs) record the original Lean file running with Mathlib,
   the model build, and local SMT and LLVM checks. Those local checks do not
   establish whole-program equivalence.
@@ -41,7 +50,7 @@ printf 'p cnf 1 1\n1 0\n' | ./mumup --audit
 
 SAT exits with code 10 and UNSAT with code 20.
 
-With Lean 4.37.0 installed, check the Lean model and the source token proof.
+With Lean 4.37.0 installed, check the model, token proof, and source execution theorems.
 
 ```sh
 lake build
