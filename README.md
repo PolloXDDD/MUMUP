@@ -16,9 +16,11 @@ The verification is in progress.
   of [interning](Certificate/Cpp/Intern.lean),
   [constant folding](Certificate/Cpp/Combine.lean), the
   [unbounded traversal loop](Certificate/Cpp/Rewrite.lean),
-  [reverse DAG construction](Certificate/Cpp/Build.lean), and
-  [compression and projection](Certificate/Cpp/Project.lean) under explicit
-  arena and capacity preconditions. The remaining functions are in progress.
+  [reverse DAG construction](Certificate/Cpp/Build.lean),
+  [compression and projection](Certificate/Cpp/Project.lean),
+  [auditing](Certificate/Cpp/Audit.lean), [topological evaluation](Certificate/Cpp/Evaluate.lean),
+  and [the decision loop](Certificate/Cpp/Decide.lean) under explicit
+  arena and capacity preconditions. The reductions and outer call are in progress.
 * [The logs](logs) record the original Lean file running with Mathlib,
   the model build, and local SMT and LLVM checks. Those local checks do not
   establish whole-program equivalence.
