@@ -20,7 +20,9 @@ The verification is in progress.
   [compression and projection](Certificate/Cpp/Project.lean),
   [auditing](Certificate/Cpp/Audit.lean), [topological evaluation](Certificate/Cpp/Evaluate.lean),
   and [the decision loop](Certificate/Cpp/Decide.lean) under explicit
-  arena and capacity preconditions. The reductions and outer call are in progress.
+  arena and capacity preconditions. The [cleaning loop](Certificate/Cpp/Clean.lean)
+  and [both pair reductions](Certificate/Cpp/Pair.lean) are checked. The triangle
+  stage and outer call are in progress.
 * [The logs](logs) record the original Lean file running with Mathlib,
   the model build, and local SMT and LLVM checks. Those local checks do not
   establish whole-program equivalence.

@@ -1,0 +1,78 @@
+ℹ [3/101] Replayed Certificate.Reference
+info: Certificate/Reference.lean:1142:0: 'MUMUP.MUMUP_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Reference.lean:1143:0: 'MUMUP.unifiedDecisionCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5/101] Replayed Certificate.Addendum
+info: Certificate/Addendum.lean:213:0: 'MUMUP.CppEquivalence.structuralEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Addendum.lean:214:0: 'MUMUP.CppEquivalence.idEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Addendum.lean:215:0: 'MUMUP.CppEquivalence.cppEliminateEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Addendum.lean:216:0: 'MUMUP.CppEquivalence.cppLeanEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Addendum.lean:217:0: 'MUMUP.CppEquivalence.cppSATCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Addendum.lean:218:0: 'MUMUP.CppEquivalence.cppSuccessfulReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9/101] Replayed Certificate.Decode
+info: Certificate/Decode.lean:127:0: 'MUMUP.Native.Arena.Inv.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Decode.lean:128:0: 'MUMUP.Native.Arena.Inv.id_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/101] Replayed Certificate.Combine
+info: Certificate/Combine.lean:144:0: 'MUMUP.Native.Arena.compressed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [13/101] Replayed Certificate.Traversal
+info: Certificate/Traversal.lean:227:0: 'MUMUP.Native.Arena.rewrite_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [17/101] Replayed Certificate.Build
+info: Certificate/Build.lean:118:0: 'MUMUP.Native.Arena.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Build.lean:119:0: 'MUMUP.Native.Arena.project_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Build.lean:120:0: 'MUMUP.Native.Arena.eliminate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19/101] Replayed Certificate.Evaluate
+info: Certificate/Evaluate.lean:97:0: 'MUMUP.Native.Arena.table_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Evaluate.lean:98:0: 'MUMUP.Native.Arena.decision_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [27/101] Replayed Certificate.PairSearch
+info: Certificate/PairSearch.lean:105:0: 'MUMUP.Native.Pair.selectPair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [29/101] Replayed Certificate.Pairs
+info: Certificate/Pairs.lean:58:0: 'MUMUP.Native.Pair.reduce_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Pairs.lean:59:0: 'MUMUP.Native.Pair.reduce_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [31/101] Replayed Certificate.Occurrences
+info: Certificate/Occurrences.lean:161:0: 'MUMUP.Native.Triangle.tally_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [33/101] Replayed Certificate.Pivot
+info: Certificate/Pivot.lean:90:0: 'MUMUP.Native.Triangle.pivot_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [37/101] Replayed Certificate.Reduction
+info: Certificate/Reduction.lean:59:0: 'MUMUP.Native.reduce_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [39/101] Replayed Certificate.Model
+info: Certificate/Model.lean:24:0: 'MUMUP.Native.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Model.lean:25:0: 'MUMUP.Native.total_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [41/101] Replayed Certificate.TriangleLogic
+info: Certificate/TriangleLogic.lean:106:0: 'MUMUP.Native.Triangle.triangle_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/TriangleLogic.lean:107:0: 'MUMUP.Native.Triangle.pipeline_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [43/101] Replayed Certificate.Witnesses
+info: Certificate/Witnesses.lean:29:0: 'MUMUP.Counterexamples.complement_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Witnesses.lean:30:0: 'MUMUP.Counterexamples.equality_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Witnesses.lean:31:0: 'MUMUP.Counterexamples.unified_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [61/101] Replayed Certificate.Cpp.Tokens
+info: Certificate/Cpp/Tokens.lean:84:0: 'MUMUP.Native.Cpp.Source.source_tokens' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [63/101] Replayed Certificate.Cpp.Scalars
+info: Certificate/Cpp/Scalars.lean:73:0: 'MUMUP.Native.Cpp.var_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Cpp/Scalars.lean:74:0: 'MUMUP.Native.Cpp.valid_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [67/101] Replayed Certificate.Cpp.Intern
+info: Certificate/Cpp/Intern.lean:53:0: 'MUMUP.Native.Cpp.intern_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [69/101] Replayed Certificate.Cpp.Combine
+info: Certificate/Cpp/Combine.lean:55:0: 'MUMUP.Native.Cpp.smart_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Cpp/Combine.lean:56:0: 'MUMUP.Native.Cpp.compressed_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [71/101] Replayed Certificate.Cpp.Frame
+info: Certificate/Cpp/Frame.lean:75:0: 'MUMUP.Native.Cpp.iterate_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [73/101] Replayed Certificate.Cpp.Rewrite
+info: Certificate/Cpp/Rewrite.lean:79:0: 'MUMUP.Native.Cpp.rewrite_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [77/101] Replayed Certificate.Cpp.Build
+info: Certificate/Cpp/Build.lean:93:0: 'MUMUP.Native.Cpp.build_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [79/101] Replayed Certificate.Cpp.Project
+info: Certificate/Cpp/Project.lean:47:0: 'MUMUP.Native.Cpp.compress_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificate/Cpp/Project.lean:48:0: 'MUMUP.Native.Cpp.project_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [81/101] Replayed Certificate.Cpp.Audit
+info: Certificate/Cpp/Audit.lean:35:0: 'MUMUP.Native.Cpp.invariant_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [83/101] Replayed Certificate.Cpp.Evaluate
+info: Certificate/Cpp/Evaluate.lean:62:0: 'MUMUP.Native.Cpp.evaluate_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [85/101] Replayed Certificate.Cpp.Decide
+info: Certificate/Cpp/Decide.lean:74:0: 'MUMUP.Native.Cpp.decide_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [89/101] Replayed Certificate.Cpp.Clean
+info: Certificate/Cpp/Clean.lean:54:0: 'MUMUP.Native.Cpp.clean_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [93/101] Replayed Certificate.Cpp.Substitute
+info: Certificate/Cpp/Substitute.lean:62:0: 'MUMUP.Native.Cpp.subst_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [97/101] Replayed Certificate.Cpp.Pair
+info: Certificate/Cpp/Pair.lean:85:0: 'MUMUP.Native.Cpp.pair_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [99/101] Built Certificate (715ms)
+Build completed successfully (101 jobs).
