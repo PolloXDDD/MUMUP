@@ -1,0 +1,4 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+ℹ [120/124] Replayed Certificate.Cpp.Order
+info: Certificate/Cpp/Order.lean:79:0: 'MUMUP.Native.Cpp.Order.source_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (124 jobs).
